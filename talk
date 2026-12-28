@@ -1,0 +1,4 @@
+#!/bin/sh
+# starts the button; the library has to be loaded before GTK, or the button can't float above other windows
+cd / && for l in /usr/lib/libgtk4-layer-shell.so /usr/lib64/libgtk4-layer-shell.so /usr/lib/*/libgtk4-layer-shell.so /usr/local/lib/libgtk4-layer-shell.so; do [ -e "$l" ] && export LD_PRELOAD="$l" && break; done
+exec python3 "$(dirname "$(readlink -f "$0")")/talk_button.py"
